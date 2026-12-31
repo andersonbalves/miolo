@@ -1,0 +1,15 @@
+%% Publicação de revisão · REQ-BASE-03, REQ-BASE-04
+%% P puro · D decisão · E efeito · F falha esperada
+flowchart TD
+    A["E · Ler ponteiro ativo"] --> B{"P · Revisão candidata já é a ativa?"}
+    B -->|Sim| R["P · Devolver already_published, sem nova escrita"]
+    B -->|Não| C["E · Ler lotes preparados da revisão"]
+    C --> D{"P · Lotes em ordem, com origem, dimensão e valores finitos?"}
+    D -->|Não| F1["F · revision_incomplete com motivo e ordinal"]
+    D -->|Sim| E{"P · Versão esperada ainda é a ativa?"}
+    E -->|Não| F2["F · revision_conflict sem substituir a versão atual"]
+    E -->|Sim| G{"P · Todos os lotes esperados presentes?"}
+    G -->|Não| F3["F · revision_incomplete com lotes faltantes"]
+    G -->|Sim| H{"E · Trocar ponteiro se a versão ainda for a esperada"}
+    H -->|Condição falhou| F2
+    H -->|Sucesso| I["P · Devolver published com a nova versão"]
