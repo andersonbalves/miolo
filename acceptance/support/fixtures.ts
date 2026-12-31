@@ -1,4 +1,5 @@
 import { createBdd, defineParameterType, test as base } from "playwright-bdd";
+import { Installation } from "./installation.ts";
 import { Panel } from "./panel.ts";
 
 export type Locale = "pt-BR" | "en";
@@ -9,7 +10,7 @@ defineParameterType<Locale>({
   transformer: (language) => (language === "português" ? "pt-BR" : "en"),
 });
 
-export const test = base.extend<{ panel: Panel }>({
+export const test = base.extend<{ panel: Panel; installation: Installation }>({
   panel: async ({ browser, baseURL }, use) => {
     if (!baseURL) throw new Error("Missing acceptance URL");
     const panel = new Panel(browser, baseURL);
@@ -17,6 +18,16 @@ export const test = base.extend<{ panel: Panel }>({
       await use(panel);
     } finally {
       await panel.close();
+    }
+  },
+  // Playwright requires the destructuring form; this fixture has no dependencies.
+  // oxlint-disable-next-line eslint/no-empty-pattern
+  installation: async ({}, use) => {
+    const installation = new Installation();
+    try {
+      await use(installation);
+    } finally {
+      await installation.close();
     }
   },
 });
