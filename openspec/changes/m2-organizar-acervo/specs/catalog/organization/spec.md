@@ -25,6 +25,11 @@ O Miolo SHALL permitir até uma categoria principal, várias tags e participaç�
 - **WHEN** o usuário exclui uma coleção manual ou move um arquivo entre pastas
 - **THEN** o documento conserva identidade, conteúdo e demais associações
 
+#### Scenario: Edição de metadados de documento existente
+
+- **WHEN** o mesmo conteúdo ativo volta com outro nome na biblioteca
+- **THEN** o painel permite editar os metadados do documento existente sem duplicar trechos ou repetir embeddings
+
 ### Requirement: REQ-CAT-03 Aplicar templates e alterações em lote
 
 O Miolo SHALL permitir até um template por documento, com campos de sistema protegidos, campos comuns editáveis e campos do template validados antes da gravação.

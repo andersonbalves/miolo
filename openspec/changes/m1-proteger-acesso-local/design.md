@@ -2,7 +2,7 @@
 
 ## Context
 
-M1 · [m0-configurar-execucao-local](../m0-configurar-execucao-local/proposal.md).
+M1 · [m0-configurar-execucao-local](../archive/2026-12-31-m0-configurar-execucao-local/proposal.md).
 
 O servidor de aceitação só entrega o painel estático. A instalação pessoal precisa separar a sessão do administrador das credenciais usadas por agentes.
 
@@ -52,4 +52,4 @@ Testar relógio controlado e invalidação pelo servidor, requisições com orig
 | Requisito | Primeiro caso que deve falhar | Evidência adicional |
 |---|---|---|
 | REQ-USE-01 | Entrada remota | Sessão encerrada, Origem indevida, Credenciais independentes |
-| REQ-USE-04 | Edição em curso | Importação em andamento |
+| REQ-USE-04 | Edição em curso | Troca de idioma sem perda de rascunho |

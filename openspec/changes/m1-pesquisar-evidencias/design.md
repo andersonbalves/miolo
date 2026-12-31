@@ -51,5 +51,5 @@ Comparar a ordem de IDs com dados determinísticos no painel, HTTP, cliente MCP 
 
 | Requisito | Primeiro caso que deve falhar | Evidência adicional |
 |---|---|---|
-| REQ-USE-03 | Consulta pelo agente | Referência vencida, Leitura limitada, Tentativa de escrita |
+| REQ-USE-03 | Consulta pelo agente | Leitura limitada, Tentativa de escrita |
 | REQ-SEARCH-01 | Consulta híbrida | Acervo sem candidatos, Falha de embedding |

@@ -8,6 +8,7 @@ O servidor de aceitação só entrega o painel estático. A instalação pessoal
 
 - Restringir o acesso à instalação (REQ-USE-01).
 - Trocar o idioma sem interromper um fluxo (REQ-USE-04).
+- Montar a configuração somente para leitura e separar secrets no container (capacidade modificada).
 
 Fora do escopo desta mudança ficam acesso pela rede local, SSO e múltiplos usuários.
 
@@ -19,13 +20,13 @@ Fora do escopo desta mudança ficam acesso pela rede local, SSO e múltiplos usu
 
 ### Modified Capabilities
 
-Nenhuma.
+- `runtime/local-configuration`: montagem somente leitura do arquivo e volume separado para secrets no container.
 
 ## Impact
 
 **M1** · Risco crítico de acesso indevido. Verificar origem, host, credencial e validade a cada operação protegida e invalidar a sessão no encerramento.
 
-**Dependências** · [m0-configurar-execucao-local](../m0-configurar-execucao-local/proposal.md).
+**Dependências** · [m0-configurar-execucao-local](../archive/2026-12-31-m0-configurar-execucao-local/proposal.md).
 
 **Áreas** · USE. Consulte os critérios no [plano do produto](../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
 

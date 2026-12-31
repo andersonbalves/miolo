@@ -10,17 +10,6 @@ Resolver modelos intercambiáveis por capacidade, perfil e operação, respeitan
 
 O Miolo SHALL restringir descoberta, leitura e uso externo conforme as permissões do cliente e as políticas de embedding, OCR, visão, Advisor, geração, reranking e exposição MCP de cada biblioteca.
 
-#### Scenario: Busca mista
-
-- **WHEN** uma busca cobre uma biblioteca local e outra que permite inferência externa
-- **THEN** as chamadas autorizadas respeitam cada escopo e a fusão é local
-- **AND** nenhum conteúdo restrito chega ao serviço remoto
-
-#### Scenario: Reordenação incompatível
-
-- **WHEN** a etapa compartilhada enviaria um trecho protegido para fora
-- **THEN** o sistema utiliza uma alternativa local autorizada ou conserva a ordem anterior com aviso
-
 #### Scenario: Descoberta restrita
 
 - **WHEN** uma credencial está limitada a uma coleção
@@ -44,11 +33,6 @@ O Miolo SHALL aceitar troca autorizada de geração, Advisor, visão e reranking
 
 - **WHEN** o provedor retorna 429 ou excede o tempo máximo
 - **THEN** há tentativas limitadas apenas para falhas transitórias e nenhum lote concluído é repetido
-
-#### Scenario: Saída defeituosa
-
-- **WHEN** o reranker devolve IDs repetidos, ausentes ou desconhecidos
-- **THEN** a ordem da fusão é preservada com aviso
 
 #### Scenario: Lote parcial de vetores
 
@@ -83,3 +67,8 @@ O Miolo SHALL permitir descobrir e testar capacidades de provedores cadastrados 
 
 - **WHEN** o usuário inicia um teste pago após ver o aviso
 - **THEN** a amostra é sintética e o resultado mostra a operação e diagnóstico sanitizado
+
+#### Scenario: Perfil efetivo visível
+
+- **WHEN** o usuário consulta o perfil efetivo de uma operação
+- **THEN** o painel mostra cada valor com sua origem e nenhum segredo

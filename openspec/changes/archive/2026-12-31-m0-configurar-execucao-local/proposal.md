@@ -27,6 +27,6 @@ Nenhuma.
 
 **Dependências** · Sem dependência de outra mudança.
 
-**Áreas** · BASE. Consulte os critérios no [plano do produto](../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
+**Áreas** · BASE. Consulte os critérios no [plano do produto](../../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
 
 O bootstrap lê `RAG_CONFIG_FILE` e variáveis `RAG__`, resolve caminhos relativos à pasta do arquivo ou, sem arquivo, ao diretório de trabalho. Verifica permissões e só então entrega a configuração ao servidor Rust. Montar o arquivo somente para leitura e separar volumes de dados e secrets.

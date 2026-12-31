@@ -11,8 +11,9 @@ Para cada requisito, testar primeiro as decisões puras. Integrar os efeitos ext
 
 - [ ] 2.1 REQ-USE-01 — Escrever o teste e confirmar a falha no cenário “Entrada remota”. Cobrir também “Sessão encerrada”, “Origem indevida” e “Credenciais independentes”.
 - [ ] 2.2 REQ-USE-01 — Aplicar decisão de acesso ao servidor, ao mapeamento de portas e ao ciclo de login.
-- [ ] 2.3 REQ-USE-04 — Escrever o teste e confirmar a falha no cenário “Edição em curso”. Cobrir também “Importação em andamento”.
+- [ ] 2.3 REQ-USE-04 — Escrever o teste e confirmar a falha no cenário “Edição em curso”.
 - [ ] 2.4 REQ-USE-04 — Completar a integração dos catálogos com transições de idioma e preservar estado de formulários.
+- [ ] 2.5 Montar o arquivo de configuração somente para leitura e separar o volume de secrets no container, com teste de montagem e de permissão.
 
 ## 3. Verificação local
 

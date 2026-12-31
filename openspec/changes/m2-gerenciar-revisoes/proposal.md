@@ -9,6 +9,7 @@ Uma atualização lenta ou interrompida não pode retirar o manual que o usuári
 - Retomar operações e restaurar versões (REQ-CAT-04).
 - Excluir conteúdo e controlar retenção (REQ-CAT-05).
 - Preservar classificação e identidade na substituição (REQ-CAT-06).
+- Reindexar um documento sob a configuração vigente, com custo confirmado (REQ-CAT-07).
 
 Fora do escopo desta mudança ficam a restauração de uma instalação completa e a troca do espaço vetorial.
 

@@ -9,7 +9,7 @@
 
 Para cada requisito, testar primeiro as decisões puras. Integrar os efeitos externos depois de verificar as invariantes.
 
-- [ ] 2.1 REQ-USE-03 — Escrever o teste e confirmar a falha no cenário “Consulta pelo agente”. Cobrir também “Referência vencida”, “Leitura limitada” e “Tentativa de escrita”.
+- [ ] 2.1 REQ-USE-03 — Escrever o teste e confirmar a falha no cenário “Consulta pelo agente”. Cobrir também “Leitura limitada” e “Tentativa de escrita”.
 - [ ] 2.2 REQ-USE-03 — Compartilhar a consulta entre os transportes e validar o mapeamento de resultados, limites e avisos.
 - [ ] 2.3 REQ-SEARCH-01 — Escrever o teste e confirmar a falha no cenário “Consulta híbrida”. Cobrir também “Acervo sem candidatos” e “Falha de embedding”.
 - [ ] 2.4 REQ-SEARCH-01 — Implementar a fusão por posição, a ordenação de empates e a sinalização de falhas.

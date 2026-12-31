@@ -52,5 +52,6 @@ Injetar falhas em transferência, lotes e troca de referência. Repetir o cenár
 | Requisito | Primeiro caso que deve falhar | Evidência adicional |
 |---|---|---|
 | REQ-CAT-04 | Lote interrompido | Navegador fechado, Substituição falha, Restauração |
-| REQ-CAT-05 | Exclusão durante processamento | Limpeza adiada, Limite de histórico |
+| REQ-CAT-05 | Exclusão durante processamento | Limpeza adiada, Limite de histórico, Referência vencida |
 | REQ-CAT-06 | Dois manuais | Atualização publicada |
+| REQ-CAT-07 | Reindexação paga | — |

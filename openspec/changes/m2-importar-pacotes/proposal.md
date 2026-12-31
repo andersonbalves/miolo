@@ -25,7 +25,7 @@ Nenhuma.
 
 **M2** · Risco crítico de saída da raiz e expansão excessiva. Limitar tamanho expandido, entradas, profundidade, tempo e memória no servidor antes de publicar.
 
-**Dependências** · [m1-importar-documentos](../m1-importar-documentos/proposal.md).
+**Dependências** · [m1-importar-documentos](../m1-importar-documentos/proposal.md) e [m1-pesquisar-evidencias](../m1-pesquisar-evidencias/proposal.md).
 
 **Áreas** · CAT, PACK. Consulte os critérios no [plano do produto](../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
 

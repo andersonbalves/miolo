@@ -12,7 +12,7 @@ Para cada requisito, testar primeiro as decisões puras. Integrar os efeitos ext
 - [ ] 2.1 REQ-IDX-01 — Escrever o teste e confirmar a falha no cenário “Comparação de limites”. Cobrir também “Estrutura preservada”, “Configuração impossível” e “Unidade grande”.
 - [ ] 2.2 REQ-IDX-01 — Implementar os quatro planejadores, a divisão de blocos grandes e os vínculos da prévia ao original.
 - [ ] 2.3 REQ-IDX-03 — Escrever o teste e confirmar a falha no cenário “Código em captura de tela”. Cobrir também “Diagrama explicado”, “Recurso repetido” e “Processamento restrito”.
-- [ ] 2.4 REQ-IDX-03 — Adaptar o processamento por tipo de imagem e disponibilizar o recurso da ocorrência citada.
+- [ ] 2.4 REQ-IDX-03 — Adaptar o processamento por tipo de imagem e disponibilizar o recurso da ocorrência citada. Expor read_section e read_asset com o cenário “Leitura do recurso pelo MCP”.
 
 ## 3. Verificação local
 

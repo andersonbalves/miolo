@@ -58,3 +58,27 @@ O Miolo SHALL permitir reformulação, múltiplas consultas, tradução, RRF sim
 
 - **WHEN** a expansão está desligada
 - **THEN** somente as evidências selecionadas são retornadas sem reindexação
+
+### Requirement: REQ-RET-05 Fundir bibliotecas com políticas distintas
+
+O Miolo SHALL executar cada recuperação nos limites da biblioteca, fundir localmente e aplicar às etapas compartilhadas as restrições de todas as evidências envolvidas.
+
+#### Scenario: Busca mista
+
+- **WHEN** uma busca cobre uma biblioteca local e outra que permite inferência externa
+- **THEN** as chamadas autorizadas respeitam cada escopo e a fusão é local
+- **AND** nenhum conteúdo restrito chega ao serviço remoto
+
+#### Scenario: Reordenação incompatível
+
+- **WHEN** a etapa compartilhada enviaria um trecho protegido para fora
+- **THEN** o sistema utiliza uma alternativa local autorizada ou conserva a ordem anterior com aviso
+
+### Requirement: REQ-RET-06 Tratar reordenação inválida
+
+O Miolo SHALL validar a saída do reranker e preservar a ordem da fusão quando ela for inválida.
+
+#### Scenario: Saída defeituosa
+
+- **WHEN** o reranker devolve IDs repetidos, ausentes ou desconhecidos
+- **THEN** a ordem da fusão é preservada com aviso
