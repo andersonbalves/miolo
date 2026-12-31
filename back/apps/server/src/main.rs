@@ -1,6 +1,7 @@
 //! Local installation entry point. Resolves configuration and checks storage before listening.
 use miolo_application::runtime::flows::local_configuration::start;
-use std::process::ExitCode;
+use std::{path::PathBuf, process::ExitCode};
+use tower_http::services::ServeDir;
 
 #[tokio::main]
 async fn main() -> ExitCode {
@@ -32,7 +33,20 @@ async fn run() -> Result<(), String> {
         .map_err(|_| "startup_failed reason=local_address".to_string())?;
     println!("miolo: listening on {address}");
     let (router, _) = miolo_server::router().split_for_parts();
-    axum::serve(listener, router)
-        .await
-        .map_err(|error| format!("startup_failed reason=serve detail={error}"))
+    axum::serve(
+        listener,
+        router.fallback_service(ServeDir::new(panel_directory()?)),
+    )
+    .await
+    .map_err(|error| format!("startup_failed reason=serve detail={error}"))
+}
+
+/// The compiled panel ships in a `panel` folder beside the binary, so the install folder is the whole product.
+fn panel_directory() -> Result<PathBuf, String> {
+    let executable = std::env::current_exe()
+        .map_err(|error| format!("startup_failed reason=executable detail={error}"))?;
+    let folder = executable
+        .parent()
+        .ok_or_else(|| "startup_failed reason=executable_folder".to_string())?;
+    Ok(folder.join("panel"))
 }
