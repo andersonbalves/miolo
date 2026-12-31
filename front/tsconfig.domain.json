@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2024"],
+    "types": [],
+    "jsx": "preserve"
+  },
+  "include": ["src/domain"],
+  "exclude": ["**/*.test.*"]
+}

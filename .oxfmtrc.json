@@ -1,0 +1,3 @@
+{
+  "ignorePatterns": ["**/*.gen.ts", "**/dist/**", "pnpm-lock.yaml", "contracts/openapi.json", ".agents/**"]
+}

@@ -1,0 +1,6 @@
+packages:
+  - front
+
+savePrefix: ""
+ignoreScripts: true
+blockExoticSubdeps: true

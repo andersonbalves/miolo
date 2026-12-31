@@ -1,0 +1,38 @@
+default_install_hook_types = ["pre-commit", "commit-msg", "pre-push"]
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "deny-filename-pattern", name = "Bloquear arquivos de ambiente", args = [
+    '(^|/)\.env($|\.(?!example$))',
+  ] },
+  { id = "deny-filename-pattern", name = "Bloquear dados e credenciais locais", args = [
+    '^(data/|models/|secrets/|config\.toml$)',
+  ] },
+  { id = "detect-private-key" },
+  { id = "check-added-large-files" },
+  { id = "check-case-conflict" },
+  { id = "check-merge-conflict" },
+  { id = "trailing-whitespace", args = ["--markdown-linebreak-ext=md"], exclude = '^\.agents/' },
+  { id = "end-of-file-fixer", exclude = '^\.agents/' },
+  { id = "require-pattern", name = "Conventional Commits", stages = ["commit-msg"], args = [
+    "--multiline",
+    '\A(Merge |(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\((back|front|domain|application|infrastructure|api|mcp|cli|ingestion|indexing|retrieval|inference|catalog|storage|config|i18n|acceptance|contracts|openspec|skills|docs|deps|ci)\))?!?: \S)',
+  ] },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  { id = "rustfmt", name = "Formatação Rust", language = "system", entry = "cargo fmt --all -- --check", pass_filenames = false, files = '(^back/.*\.rs$|Cargo\.toml$)' },
+  { id = "clippy", name = "Lint Rust", language = "system", entry = "task back:lint", pass_filenames = false, files = '(^back/.*\.rs$|Cargo\.(toml|lock)$|^clippy\.toml$)' },
+  { id = "oxfmt", name = "Formatação JS, TS e configurações", language = "system", entry = "pnpm exec oxfmt --check --no-error-on-unmatched-pattern", files = '^(front/|scripts/|acceptance/|\.dependency-cruiser|package\.json|pnpm-workspace\.yaml|Taskfile\.yml|prek\.toml)' },
+  { id = "oxlint", name = "Lint JS e TS", language = "system", entry = "pnpm exec oxlint --deny-warnings", files = '^(front/|scripts/|acceptance/|\.dependency-cruiser).*\.(tsx?|mjs|cjs)$' },
+  { id = "types", name = "Tipos do painel", language = "system", entry = "task front:typecheck", pass_filenames = false, files = '^(front/|package\.json|pnpm-lock\.yaml)' },
+  { id = "contracts", name = "Contrato HTTP", language = "system", entry = "task contracts:check", pass_filenames = false, files = '^(back/apps/server/|contracts/|front/src/adapters/outbound/api\.gen\.ts|scripts/contracts\.mjs)' },
+  { id = "specs", name = "OpenSpec", language = "system", entry = "task specs", pass_filenames = false, files = "^openspec/" },
+  { id = "check", name = "Verificação completa", language = "system", entry = "task check", stages = [
+    "pre-push",
+  ], pass_filenames = false, always_run = true },
+]
