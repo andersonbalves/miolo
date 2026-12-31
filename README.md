@@ -47,6 +47,16 @@ connection = "gemini" # use "local" para modelo local, sem credencial
 
 Variáveis equivalentes: `RAG__STORAGE__DATABASE_PATH`, `RAG__SEARCH__RESULT_LIMIT`, `RAG__CONNECTIONS__GEMINI__API_KEY_FILE`, `RAG__PROFILES__PADRAO__CONNECTION`. Uma configuração inválida interrompe o início com uma linha `invalid_config` que indica campo e origem, nunca o valor. O fluxo está em [local_configuration](back/crates/application/src/runtime/flows/local_configuration/README.md).
 
+## Container
+
+`docker build -t miolo .` gera a imagem com o binário `miolo-server`, o painel em `/opt/miolo/panel` e um usuário sem privilégios. Os dados ficam no volume montado em `/var/lib/miolo`:
+
+```sh
+docker run -d --name miolo -v miolo-dados:/var/lib/miolo miolo
+```
+
+Recriar o container com o mesmo volume preserva o acervo. O servidor escuta em `127.0.0.1` dentro do container, sem porta publicada.
+
 ## Aceitação local
 
 Rode `task acceptance` para gerar os cenários, preparar o Chromium e iniciar o servidor de testes em `127.0.0.1:41876`. A primeira execução pode precisar de rede para instalar o navegador. Uma porta ocupada interrompe a execução. O servidor atual entrega o painel compilado, sem conectar um acervo.
