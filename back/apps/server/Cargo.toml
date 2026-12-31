@@ -1,0 +1,21 @@
+[package]
+name = "miolo-server"
+license = "MIT"
+description = "Miolo HTTP API"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axum = "0.8.9"
+utoipa = "6.0.0"
+utoipa-axum = "0.3.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+tower-http = { version = "0.7", features = ["fs"] }

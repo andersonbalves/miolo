@@ -1,0 +1,12 @@
+{
+  "ignorePatterns": [
+    "**/*.gen.ts",
+    "**/dist/**",
+    "pnpm-lock.yaml",
+    "contracts/openapi.json",
+    ".agents/**",
+    "acceptance/.features-gen/**",
+    "acceptance/playwright-report/**",
+    "acceptance/test-results/**"
+  ]
+}

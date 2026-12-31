@@ -1,0 +1,23 @@
+[workspace]
+members = ["back/crates/*", "back/apps/*"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+dbg_macro = "deny"
+wildcard_enum_match_arm = "deny"
+allow_attributes_without_reason = "deny"
+disallowed_methods = "allow"
+disallowed_macros = "allow"
+disallowed_types = "allow"

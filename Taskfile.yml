@@ -1,0 +1,139 @@
+version: "3"
+
+env:
+  OPENSPEC_TELEMETRY: "0"
+
+tasks:
+  default:
+    desc: Lista as tarefas
+    silent: true
+    cmd: task --list
+
+  setup:
+    desc: Prepara dependências e hooks locais
+    cmds:
+      - pnpm install --frozen-lockfile
+      - cargo fetch --locked
+      - prek install
+
+  back:boundaries:
+    desc: Confere o grafo de dependências das camadas Rust
+    cmd: node scripts/back-boundaries.mjs
+
+  back:lint:
+    desc: Executa Clippy em todos os alvos
+    cmd: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+  back:test:
+    desc: Executa os testes Rust
+    cmd: cargo test --locked --workspace
+
+  back:check:
+    desc: Verifica o workspace Rust
+    cmds:
+      - cargo fmt --all -- --check
+      - task: back:boundaries
+      - task: back:lint
+      - task: back:test
+
+  front:boundaries:
+    desc: Valida as fronteiras TypeScript
+    cmd: pnpm exec depcruise front/src
+
+  front:typecheck:
+    desc: Verifica os tipos da aplicação e do domínio isolado
+    cmd: pnpm --dir front run typecheck
+
+  front:lint:
+    desc: Verifica a qualidade do código do painel
+    cmd: pnpm exec oxlint --deny-warnings front/src front/vite.config.ts
+
+  front:test:
+    desc: Executa os testes do painel, incluindo os catálogos de idiomas
+    cmd: pnpm --dir front run test
+
+  front:build:
+    desc: Gera a interface estática
+    cmd: pnpm --dir front run build
+
+  front:check:
+    desc: Verifica o frontend
+    cmds:
+      - pnpm exec oxfmt --check front
+      - task: front:lint
+      - task: front:typecheck
+      - task: front:boundaries
+      - task: front:test
+      - task: front:build
+
+  contracts:generate:
+    desc: Atualiza o OpenAPI e os tipos do adaptador HTTP
+    cmd: node scripts/contracts.mjs --write
+
+  contracts:check:
+    desc: Compara os contratos versionados com a saída do Rust
+    cmd: node scripts/contracts.mjs
+
+  traceability:
+    desc: Confere os identificadores da visão, das specs e dos testes
+    cmd: node scripts/traceability.mjs
+
+  specs:
+    desc: Valida specs, mudanças e tarefas arquivadas
+    cmds:
+      - pnpm exec openspec validate --all --strict --no-interactive
+      - pnpm exec openspec validate --archived --no-interactive
+
+  acceptance:validate:
+    desc: Confere cenários, referências e steps sem iniciar a aplicação
+    cmds:
+      - pnpm exec oxfmt --check acceptance
+      - pnpm exec oxlint --deny-warnings acceptance
+      - pnpm --dir acceptance exec tsc
+      - pnpm exec depcruise acceptance
+      - node acceptance/validate.mjs
+      - pnpm --dir acceptance exec bddgen
+
+  acceptance:
+    desc: Executa a aceitação com instância isolada e Chromium
+    cmds:
+      - task: acceptance:validate
+      - task: front:build
+      - pnpm --dir acceptance exec playwright install chromium
+      - node acceptance/run.mjs {{.CLI_ARGS}}
+
+  acceptance:api:
+    desc: Verifica os contratos HTTP sem abrir o painel
+    cmds:
+      - task: acceptance
+        vars:
+          CLI_ARGS: --project=http --project=api
+
+  acceptance:ui:
+    desc: Executa somente os cenários do painel
+    cmds:
+      - task: acceptance
+        vars:
+          CLI_ARGS: --project=ui
+
+  format:
+    desc: Formata código e configurações
+    cmds:
+      - cargo fmt --all
+      - pnpm exec oxfmt front scripts acceptance .dependency-cruiser.cjs package.json pnpm-workspace.yaml Taskfile.yml prek.toml
+
+  hooks:run:
+    desc: Executa o pre-commit em todos os arquivos
+    cmd: prek run --all-files
+
+  check:
+    desc: Roda as verificações sem subir a aplicação
+    cmds:
+      - task: back:check
+      - task: contracts:check
+      - task: front:check
+      - pnpm exec oxfmt --check scripts .dependency-cruiser.cjs package.json pnpm-workspace.yaml Taskfile.yml prek.toml
+      - pnpm exec oxlint --deny-warnings scripts .dependency-cruiser.cjs
+      - task: specs
+      - task: traceability
+      - task: acceptance:validate

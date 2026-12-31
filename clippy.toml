@@ -1,0 +1,20 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+
+disallowed-methods = [
+  { path = "std::time::SystemTime::now", reason = "pass the current time in as a value" },
+  { path = "std::time::Instant::now", reason = "pass the current time in as a value" },
+  { path = "std::env::var", reason = "read configuration in bootstrap/" },
+  { path = "std::thread::sleep", reason = "effects live in the shell" },
+]
+disallowed-types = [
+  { path = "std::cell::RefCell", reason = "no hidden mutation in the core" },
+  { path = "std::sync::Mutex", reason = "no shared mutable state in the core" },
+  { path = "std::sync::OnceLock", reason = "no global state in the core" },
+  { path = "std::sync::LazyLock", reason = "no global state in the core" },
+]
+disallowed-macros = [
+  { path = "std::println", reason = "return data; the shell prints or logs" },
+  { path = "std::eprintln", reason = "return data; the shell prints or logs" },
+]
