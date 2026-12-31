@@ -7,6 +7,7 @@ context: |
   Um OpenSpec para o monorepo. Rust em Cargo Workspace por camadas, Axum, LanceDB como único banco, arquivos gerenciados e Docker.
   Painel React, TypeScript e Vite. UI em pt-BR e en desde a primeira tela. HTTP e MCP usam campos em snake_case e os mesmos fluxos.
   Flow-First FCIS em ambos os lados. Leia AGENTS.md e as instruções locais do trecho afetado.
+  Verificação exclusivamente local com Task e prek. Não planeje workflows de CI remota. Use provedores simulados nas verificações padrão.
   Bibliotecas isolam dados e políticas. Coleções são lógicas. Respeite a revisão e a geração ativas.
   Credenciais, endpoints e limites administrativos ficam no servidor. Antes de inferência ou exposição de conteúdo, verifique escopo e autorização.
   Artefatos em pt-BR com acentuação. Preserve cabeçalhos e marcadores exigidos pelo schema. Código e identificadores técnicos em inglês.

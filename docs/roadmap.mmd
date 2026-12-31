@@ -1,0 +1,54 @@
+%% Miolo · Ordem de aplicação das mudanças OpenSpec
+%% Para aplicar uma por vez, siga a numeração de 01 a 18.
+%% As setas indicam pré-requisitos. Dependências transitivas foram omitidas.
+%%{init: {"flowchart": {"wrappingWidth": 390, "nodeSpacing": 40, "rankSpacing": 32}}}%%
+flowchart TB
+    C01["01 · Configuração e execução local<br/>m0-configurar-execucao-local"]
+    C02["02 · Publicação e recuperação após falha<br/>m0-validar-publicacao-e-recuperacao"]
+
+    C03["03 · Sessão local e idiomas<br/>m1-proteger-acesso-local"]
+    C04["04 · Importação e origem dos trechos<br/>m1-importar-documentos"]
+    C05["05 · Busca pelo painel e MCP<br/>m1-pesquisar-evidencias"]
+
+    C06["06 · Pastas e pacotes ZIP<br/>m2-importar-pacotes"]
+    C07["07 · Categorias, coleções e filtros<br/>m2-organizar-acervo"]
+    C08["08 · Revisões, substituição e exclusão<br/>m2-gerenciar-revisoes"]
+
+    C09["09 · Segmentação, OCR e visão<br/>m3-preparar-conteudo"]
+    C10["10 · Sugestões do Advisor<br/>m3-assistir-indexacao"]
+    C11["11 · Reconstrução Blue/Green<br/>m3-reconstruir-indices"]
+
+    C12["12 · Provedores, perfis e permissões<br/>m4-resolver-modelos-e-permissoes"]
+    C13["13 · Busca federada e ordenação<br/>m4-federar-buscas"]
+
+    C14["14 · Ask e citações<br/>m5-responder-com-fontes"]
+    C15["15 · Playground e avaliação<br/>m5-comparar-estrategias"]
+
+    C16["16 · Consumo, custos e disco<br/>m6-acompanhar-consumo"]
+    C17["17 · Backup, restauração e exportação<br/>m6-restaurar-acervo"]
+    C18["18 · Operação offline e medições<br/>m6-validar-operacao-local"]
+
+    C01 --> C02
+    C01 --> C03
+    C02 --> C04
+    C03 --> C04
+    C04 --> C05
+    C04 --> C06
+    C05 --> C07
+    C06 --> C08
+    C07 --> C08
+    C08 --> C09
+    C09 --> C10
+    C09 --> C11
+    C10 --> C12
+    C11 --> C12
+    C12 --> C13
+    C13 --> C14
+    C13 --> C15
+    C15 --> C16
+    C16 --> C17
+    C14 --> C18
+    C17 --> C18
+
+    classDef milestone fill:#155e56,stroke:#0c403c,color:#fff,stroke-width:2px
+    class C05,C18 milestone

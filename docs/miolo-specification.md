@@ -28,7 +28,7 @@ O cenário se completa ao longo dos marcos. M1 já permite importar, pesquisar e
 - **Propostas** são pontos de partida para desenho ou medição. Incluem nomes de rotas, campos de configuração, parâmetros numéricos e bibliotecas candidatas.
 - **Pendências** indicam o que precisa de evidência técnica ou decisão posterior. O [roadmap](#14-roadmap) preserva objetivos fora do MVP.
 
-Este documento orienta a decomposição em mudanças OpenSpec por capacidade. Cada mudança detalhará cenários, desenho e tarefas. As especificações consolidadas em `openspec/specs/` serão a referência normativa das capacidades entregues.
+O [índice das propostas OpenSpec](openspec-mvp.md) reúne os requisitos, cenários, desenhos e tarefas por marco e capacidade. As especificações consolidadas em `openspec/specs/` serão a referência normativa das capacidades entregues.
 
 ## 2. Marcos e dependências
 
@@ -318,13 +318,13 @@ O painel nasce em `pt-BR` e `en`. Traduzir também validações, textos vazios, 
 - Planejar mudanças pequenas por capacidade, com vínculo aos requisitos desta visão. Detalhar no OpenSpec os cenários de sucesso, falha, autorização, concorrência e repetição pertinentes a cada mudança.
 - Descrever dados, decisões puras, efeitos, saídas de falha e fronteira de consistência no desenho do fluxo. Organizar por camada, domínio e fluxo. Manter `flow.mmd` e rastreabilidade entre requisito, Gherkin e testes junto da implementação.
 - Escrever primeiro a evidência que falha, implementar, refatorar e conferir os limites entre camadas. Usar testes unitários, de propriedades, contratos de adaptadores, integração, aceitação externa e navegador.
-- GitHub Actions em push e pull request executa a verificação padrão sem APIs pagas. Proposta de comando `task check` para formato, lint, tipos, arquitetura, testes, i18n e OpenSpec. Separar E2E, contratos reais, avaliação e benchmarks. Credenciais reais ficam restritas às execuções autorizadas.
+- A verificação é local. O hook de pre-push executa `task check` para formato, lint, tipos, arquitetura, testes, contratos, i18n, OpenSpec e validação dos cenários. Para comportamento observável, executar também `task acceptance` antes de arquivar. Contratos com serviços reais, avaliação e benchmarks têm execução separada e autorizada.
 
-Ferramentas candidatas para M0 incluem `cargo test`, proptest, Vitest, fast-check, React Testing Library, Playwright, Cucumber e verificações de dependência entre camadas. Testar persistência em bases descartáveis, simular provedores na CI padrão e usar os mesmos casos de contrato nos ensaios reais autorizados.
+Usar `cargo test`, Vitest, Playwright com playwright-bdd e verificações de dependência entre camadas. Avaliar proptest, fast-check e React Testing Library conforme os fluxos. Testar persistência em bases descartáveis, simular provedores nas verificações locais padrão e usar os mesmos casos de contrato nos ensaios reais autorizados.
 
 ### Avaliação de recuperação
 
-Iniciar com um conjunto versionado de perguntas em português, com referências esperadas por documento e seção, termos exatos, paráfrases, consultas sobre conteúdo em inglês, filtros raros e casos sem resposta. A proposta inicial é de 30 perguntas. Não enviar documentos pessoais à CI comum.
+Iniciar com um conjunto versionado de perguntas em português, com referências esperadas por documento e seção, termos exatos, paráfrases, consultas sobre conteúdo em inglês, filtros raros e casos sem resposta. A proposta inicial é de 30 perguntas. Usar dados sintéticos na suíte comum e manter acervos pessoais fora do repositório.
 
 Comparar BM25, vetorial, RRF e RRF com reranking sobre o mesmo corpus. Medir Recall@K e Precision@K, MRR, nDCG, falsos positivos sem evidência, exatidão das citações e fidelidade da resposta. Medir tempos p50/p95 com modelos frios e aquecidos, pico de memória, espaço, ingestão, tokens e custo. Verificar primeiro se a evidência entrou nos candidatos e só então avaliar sua posição final.
 
