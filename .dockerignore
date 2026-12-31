@@ -1,0 +1,16 @@
+**/node_modules
+**/target
+**/dist
+**/.git
+**/.features-gen
+**/test-results
+**/playwright-report
+.agents
+.claude
+docs
+openspec
+data
+secrets
+models
+.env
+.env.*

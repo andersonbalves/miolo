@@ -3,10 +3,10 @@
 %% As setas indicam pré-requisitos. Dependências transitivas foram omitidas.
 %%{init: {"themeVariables": {"lineColor": "#777b8a"}, "flowchart": {"wrappingWidth": 390, "nodeSpacing": 40, "rankSpacing": 32}}}%%
 flowchart TB
-    C01["01 · Configuração e execução local<br/>m0-configurar-execucao-local<br/>Aguarda aprovação"]:::review
-    C02["02 · Publicação e recuperação após falha<br/>m0-validar-publicacao-e-recuperacao<br/>Aguarda dependências"]:::waiting
+    C01["01 · Configuração e execução local<br/>m0-configurar-execucao-local<br/>Concluída"]:::done
+    C02["02 · Publicação e recuperação após falha<br/>m0-validar-publicacao-e-recuperacao<br/>Aguarda aprovação"]:::review
 
-    C03["03 · Sessão local e idiomas<br/>m1-proteger-acesso-local<br/>Aguarda dependências"]:::waiting
+    C03["03 · Sessão local e idiomas<br/>m1-proteger-acesso-local<br/>Aguarda aprovação"]:::review
     C04["04 · Importação e origem dos trechos<br/>m1-importar-documentos<br/>Aguarda dependências"]:::waiting
     C05["05 · Busca pelo painel e MCP<br/>m1-pesquisar-evidencias<br/>Aguarda dependências<br/>Primeira versão utilizável"]:::waiting
 

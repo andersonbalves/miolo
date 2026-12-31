@@ -18,7 +18,9 @@ tasks:
 
   back:boundaries:
     desc: Confere o grafo de dependências das camadas Rust
-    cmd: node scripts/back-boundaries.mjs
+    cmds:
+      - node --test scripts/back-boundaries.test.mjs
+      - node scripts/back-boundaries.mjs
 
   back:lint:
     desc: Executa Clippy em todos os alvos

@@ -1,0 +1,15 @@
+%% Configuração e execução local · REQ-BASE-01, REQ-BASE-02
+%% P puro · D decisão · E efeito · F falha esperada
+flowchart TD
+    A["P · Receber variáveis e diretório como valores"] --> B{"E · RAG_CONFIG_FILE aponta para arquivo legível?"}
+    B -->|Não| F1["F · invalid_config unreadable_file"]
+    B -->|Sim| C{"E · TOML interpretável?"}
+    C -->|Não| F2["F · invalid_config invalid_file"]
+    C -->|Sim| D["P · Resolver padrões, arquivo e RAG__ com precedência"]
+    D -->|Opção, valor, perfil ou credencial inválidos| F3["F · invalid_config sem valor sensível"]
+    D -->|Coerente| E{"E · Arquivo de credencial legível e preenchido?"}
+    E -->|Não| F4["F · invalid_config unreadable_credential ou empty_credential"]
+    E -->|Sim| G{"E · Diretórios do acervo criáveis ou já existentes?"}
+    G -->|Não| F5["F · storage_unavailable sem base alternativa"]
+    G -->|Sim| H["P · Expor resumo com origem e sem segredos"]
+    H --> I["E · Escutar apenas em loopback"]
