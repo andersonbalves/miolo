@@ -1,32 +1,72 @@
 schema: spec-driven
+skillsScope: project
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  Produto: Miolo, RAG pessoal para importar, organizar e pesquisar documentos com evidências verificáveis no painel e pelo MCP local.
+  Visão e marcos: docs/miolo-specification.md. M1 entrega busca utilizável. M6 conclui o MVP. Consulte as specs vigentes antes de propor.
+  Um OpenSpec para o monorepo. Rust em Cargo Workspace por camadas, Axum, LanceDB como único banco, arquivos gerenciados e Docker.
+  Painel React, TypeScript e Vite. UI em pt-BR e en desde a primeira tela. HTTP e MCP usam campos em snake_case e os mesmos fluxos.
+  Flow-First FCIS em ambos os lados. Leia AGENTS.md e as instruções locais do trecho afetado.
+  Bibliotecas isolam dados e políticas. Coleções são lógicas. Respeite a revisão e a geração ativas.
+  Credenciais, endpoints e limites administrativos ficam no servidor. Antes de inferência ou exposição de conteúdo, verifique escopo e autorização.
+  Artefatos em pt-BR com acentuação. Preserve cabeçalhos e marcadores exigidos pelo schema. Código e identificadores técnicos em inglês.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  proposal:
+    - Identifique problema, marco, capacidades novas e modificadas, limites, não objetivos e impacto observável.
+    - Classifique o risco e justifique. Considere dados persistidos, contratos, privacidade, perda de conteúdo e custo de inferência quando aplicáveis.
+    - Indique os critérios da visão cobertos e as áreas dos novos requisitos. Consulte IDs existentes antes de atribuir um novo.
+  specs:
+    - "Use o título `### Requirement: REQ-<AREA>-NN <título>`. A área tem letras maiúsculas e tamanho variável. Preserve o ID, sem renumerar nem reutilizar."
+    - "Descreva um comportamento observável por requisito com SHALL ou MUST. Use `#### Scenario:` e WHEN, THEN e AND. Escreva invariantes e falhas com resultado verificável."
+    - "Em MODIFIED e REMOVED preserve o título completo. Use RENAMED para trocar o título mantendo o ID. Em MODIFIED inclua todos os cenários ainda válidos."
+    - "Cubra, se pertinentes, autorização e ausência de vazamento, falha de infraestrutura, concorrência, repetição, migração e recuperação após interrupção."
+    - "Descreva um mesmo comportamento uma vez, inclusive quando painel, HTTP e MCP o compartilham. Deixe a divisão interna para o design."
+  design:
+    - "Mapeie entradas, tipos, estados, decisões puras, efeitos, saídas e falhas. Separe responsabilidades do back, front e contratos compartilhados."
+    - "Para cada fluxo, desenhe Mermaid com P (puro), D (decisão), E (efeito) e F (falha). Identifique o destino de flow.mmd ou explique por que não há fluxo."
+    - "Mapeie cada falha ao resultado externo e à chave de tradução quando houver UI. Descreva compatibilidade, autorização, atomicidade, idempotência e concorrência conforme o risco."
+    - "Quando pertinente, analise impacto em Document IR, assinatura vetorial, reindexação, geração ativa, isolamento, saída de dados, custos e operação offline."
+    - "Vincule cada REQ à evidência planejada. Indique testes unitários, de propriedades, integração, contratos e cenários de aceitação pertinentes. Justifique exceções ao FCIS."
+  tasks:
+    - "Ordene as tarefas por comportamento e ID, com teste vermelho antes do código, núcleo antes dos efeitos e refatoração com testes verdes."
+    - "Para comportamento observável, escreva o cenário de aceitação e observe sua falha antes dos steps. Siga acceptance/AGENTS.md."
+    - "Inclua a atualização dos contratos, flow.mmd, rastreabilidade, catálogos de idiomas e documentação afetados."
+    - "Feche com as verificações de verificar-change e registre comandos, resultados reais e limitações."
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - "Comece após revisão humana da proposta. Trabalhe fora de main e agrupe commits por tarefa ou conjunto coerente."
+      - "Marque tarefas somente após obter evidência. Se o comportamento aprovado estiver ambíguo ou incorreto, reconcilie a spec com o responsável antes de continuar."
+  archive:
+    guidance:
+      - "Exija tarefas concluídas e verificações aprovadas. Sincronize todo delta de comportamento com as specs principais."
+      - "Após sincronizar e antes de mover a change, confira Purpose, cenários ainda válidos e rastreabilidade. Não deixe placeholders nem arquive com falhas."
+
+lifecycle:
+  actions:
+    criar-branch:
+      title: Preparar a branch da mudança
+      instructions: |
+        1. Confirme a revisão humana. Confira git status --short --branch e a base. Se já está em <tipo>/<id-da-change>, continue nela preservando trabalho alheio.
+        2. Para trocar de branch, permita apenas alterações relativas à proposta em openspec/changes/<id-da-change>/. Não descarte arquivos nem use stash por conta própria.
+        3. Rode git fetch origin. Se houver commits locais ausentes de origin/main, alterações alheias ou branch de destino preexistente, esclareça a base com o responsável antes de trocar.
+        4. Crie a branch com git switch --no-track -c <tipo>/<id-da-change> origin/main. Confira os artefatos e registre a proposta antes da primeira tarefa.
+    verificar-change:
+      title: Comprovar a mudança antes de arquivar
+      instructions: |
+        1. Use openspec-verify-change. Confira tarefas, requisitos, cenários, testes, diagramas e rastreabilidade. Não arquive trabalho incompleto.
+        2. Rode pnpm exec openspec validate <id-da-change> --strict --no-interactive e task check.
+        3. Para comportamento observável, rode task acceptance e verifique a presença dos cenários afetados. Confira mudanças de UI em pt-BR e en.
+        4. Registre os resultados reais. Em falha, pare antes de sincronizar ou arquivar.
+    abrir-pr:
+      title: Propor a publicação da branch e a abertura do PR
+      instructions: |
+        1. Revise o diff e confirme a sincronização. Commite apenas o arquivamento da mudança e as specs correspondentes, deixando trabalho alheio de fora.
+        2. Mostre branch, destino e resumo. Só envie a branch e abra o PR com autorização explícita para essas ações.
+        3. Com autorização, rode git push -u origin <branch>:<branch> e gh pr create --base main. Se algo falhar, pare e relate. Nunca contorne hooks.
+  triggers:
+    - { on: change.apply.before, action: criar-branch, mode: auto }
+    - { on: change.archive.before, action: verificar-change, mode: auto }
+    - { on: change.archive.completed, action: abrir-pr, mode: suggest }

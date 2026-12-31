@@ -74,6 +74,10 @@ tasks:
     desc: Compara os contratos versionados com a saída do Rust
     cmd: node scripts/contracts.mjs
 
+  traceability:
+    desc: Confere os identificadores da visão, das specs e dos testes
+    cmd: node scripts/traceability.mjs
+
   specs:
     desc: Valida specs, mudanças e tarefas arquivadas
     cmds:
@@ -99,3 +103,4 @@ tasks:
       - pnpm exec oxfmt --check scripts .dependency-cruiser.cjs package.json pnpm-workspace.yaml Taskfile.yml prek.toml
       - pnpm exec oxlint --deny-warnings scripts .dependency-cruiser.cjs
       - task: specs
+      - task: traceability
