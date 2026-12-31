@@ -7,6 +7,18 @@ const layer = (name, allowed) => ({
 });
 module.exports = {
   forbidden: [
+    {
+      name: "acceptance-black-box",
+      severity: "error",
+      from: { path: "^acceptance/" },
+      to: { path: "^(front|back)/" },
+    },
+    {
+      name: "no-test-imports",
+      severity: "error",
+      from: { path: src },
+      to: { path: "^acceptance/" },
+    },
     layer("domain", []),
     layer("application", ["domain", "adapters/outbound"]),
     layer("adapters/inbound", ["domain", "application", "components", "locales"]),
@@ -21,5 +33,10 @@ module.exports = {
     { name: "no-unresolved", severity: "error", from: {}, to: { couldNotResolve: true } },
     { name: "no-cycles", severity: "error", from: {}, to: { circular: true } },
   ],
-  options: { parser: "swc", doNotFollow: { path: "node_modules" }, tsPreCompilationDeps: true },
+  options: {
+    exclude: { path: "^acceptance/(\\.features-gen|test-results|playwright-report)/" },
+    parser: "swc",
+    doNotFollow: { path: "node_modules" },
+    tsPreCompilationDeps: true,
+  },
 };

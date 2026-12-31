@@ -1,5 +1,6 @@
 packages:
   - front
+  - acceptance
 
 savePrefix: ""
 ignoreScripts: true

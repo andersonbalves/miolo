@@ -1,0 +1,13 @@
+{
+  "name": "@miolo/acceptance",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@cucumber/gherkin": "43.1.2",
+    "@cucumber/messages": "35.0.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "playwright-bdd": "10.0.0",
+    "typescript": "7.1.2"
+  }
+}

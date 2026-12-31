@@ -30,6 +30,7 @@ hooks = [
   { id = "oxfmt", name = "Formatação JS, TS e configurações", language = "system", entry = "pnpm exec oxfmt --check --no-error-on-unmatched-pattern", files = '^(front/|scripts/|acceptance/|\.dependency-cruiser|package\.json|pnpm-workspace\.yaml|Taskfile\.yml|prek\.toml)' },
   { id = "oxlint", name = "Lint JS e TS", language = "system", entry = "pnpm exec oxlint --deny-warnings", files = '^(front/|scripts/|acceptance/|\.dependency-cruiser).*\.(tsx?|mjs|cjs)$' },
   { id = "types", name = "Tipos do painel", language = "system", entry = "task front:typecheck", pass_filenames = false, files = '^(front/|package\.json|pnpm-lock\.yaml)' },
+  { id = "acceptance", name = "Cenários, tipos e steps", language = "system", entry = "task acceptance:validate", pass_filenames = false, files = "^acceptance/" },
   { id = "contracts", name = "Contrato HTTP", language = "system", entry = "task contracts:check", pass_filenames = false, files = '^(back/apps/server/|contracts/|front/src/adapters/outbound/api\.gen\.ts|scripts/contracts\.mjs)' },
   { id = "specs", name = "OpenSpec", language = "system", entry = "task specs", pass_filenames = false, files = "^openspec/" },
   { id = "check", name = "Verificação completa", language = "system", entry = "task check", stages = [

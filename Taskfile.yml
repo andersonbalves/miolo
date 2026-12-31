@@ -84,11 +84,43 @@ tasks:
       - pnpm exec openspec validate --all --strict --no-interactive
       - pnpm exec openspec validate --archived --no-interactive
 
+  acceptance:validate:
+    desc: Confere cenários, referências e steps sem iniciar a aplicação
+    cmds:
+      - pnpm exec oxfmt --check acceptance
+      - pnpm exec oxlint --deny-warnings acceptance
+      - pnpm --dir acceptance exec tsc
+      - pnpm exec depcruise acceptance
+      - node acceptance/validate.mjs
+      - pnpm --dir acceptance exec bddgen
+
+  acceptance:
+    desc: Executa a aceitação com instância isolada e Chromium
+    cmds:
+      - task: acceptance:validate
+      - task: front:build
+      - pnpm --dir acceptance exec playwright install chromium
+      - node acceptance/run.mjs {{.CLI_ARGS}}
+
+  acceptance:api:
+    desc: Verifica os contratos HTTP sem abrir o painel
+    cmds:
+      - task: acceptance
+        vars:
+          CLI_ARGS: --project=http --project=api
+
+  acceptance:ui:
+    desc: Executa somente os cenários do painel
+    cmds:
+      - task: acceptance
+        vars:
+          CLI_ARGS: --project=ui
+
   format:
     desc: Formata código e configurações
     cmds:
       - cargo fmt --all
-      - pnpm exec oxfmt front scripts .dependency-cruiser.cjs package.json pnpm-workspace.yaml Taskfile.yml prek.toml
+      - pnpm exec oxfmt front scripts acceptance .dependency-cruiser.cjs package.json pnpm-workspace.yaml Taskfile.yml prek.toml
 
   hooks:run:
     desc: Executa o pre-commit em todos os arquivos
@@ -104,3 +136,4 @@ tasks:
       - pnpm exec oxlint --deny-warnings scripts .dependency-cruiser.cjs
       - task: specs
       - task: traceability
+      - task: acceptance:validate

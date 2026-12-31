@@ -41,3 +41,8 @@ coverage/
 /data/
 /models/
 /config.toml
+
+# Acceptance output
+/acceptance/.features-gen/
+/acceptance/test-results/
+/acceptance/playwright-report/

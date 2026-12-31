@@ -26,4 +26,10 @@ O setup usa os lockfiles e instala os hooks de pre-commit, commit-msg e pre-push
 | `task hooks:run` | Executar o pre-commit sobre os arquivos versionados |
 | `task specs`, `task traceability` | Validar artefatos e conferir IDs |
 
+## Aceitação local
+
+Rode `task acceptance` para gerar os cenários, preparar o Chromium e iniciar o servidor de testes em `127.0.0.1:41876`. A primeira execução pode precisar de rede para instalar o navegador. Uma porta ocupada interrompe a execução. O servidor atual entrega o painel compilado, sem conectar um acervo.
+
+Use `task acceptance:ui` para o navegador, `task acceptance:api` para HTTP ou `task acceptance:validate` para checar os arquivos sem iniciar o servidor. Os relatórios ficam em `acceptance/playwright-report/`. As [regras da suíte](acceptance/AGENTS.md) orientam a escrita dos cenários.
+
 O OpenSpec é local ao workspace. Use `pnpm exec openspec` para obter a versão fixada. Para contribuir, leia [CONTRIBUTING.md](CONTRIBUTING.md).

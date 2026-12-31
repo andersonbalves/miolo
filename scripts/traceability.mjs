@@ -42,7 +42,11 @@ export function requirements() {
 if (import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const { planned, declared } = requirements();
   const known = new Set([...planned, ...declared]);
-  for (const path of globSync(["front/src/**/*.test.{ts,tsx}", "back/**/*.rs"])) {
+  for (const path of globSync([
+    "front/src/**/*.test.{ts,tsx}",
+    "back/**/*.rs",
+    "acceptance/http/**/*.spec.ts",
+  ])) {
     const content = read(path);
     const references = path.endsWith(".rs")
       ? [...content.matchAll(/\bfn (req_[a-z]+_\d+)_/g)].map(([, id]) =>
