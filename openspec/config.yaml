@@ -64,9 +64,10 @@ lifecycle:
     abrir-pr:
       title: Propor a publicação da branch e a abertura do PR
       instructions: |
-        1. Revise o diff e confirme a sincronização. Commite apenas o arquivamento da mudança e as specs correspondentes, deixando trabalho alheio de fora.
-        2. Mostre branch, destino e resumo. Só envie a branch e abra o PR com autorização explícita para essas ações.
-        3. Com autorização, rode git push -u origin <branch>:<branch> e gh pr create --base main. Se algo falhar, pare e relate. Nunca contorne hooks.
+        1. Revise o diff e confirme a sincronização. Commite a change inteira na branch: implementação, testes, documentação, specs sincronizadas e arquivamento, em commits coerentes. Deixe de fora apenas trabalho alheio à change.
+        2. O PR representa a change, não o arquivamento. Use título e descrição da change, com o título no formato de Conventional Commits. A main recebe um único commit por squash, por isso o título do PR vira a mensagem desse commit.
+        3. Mostre branch, destino, título e resumo. Só envie a branch e abra ou atualize o PR com autorização explícita para essas ações.
+        4. Com autorização, rode git push -u origin <branch>:<branch> e gh pr create --base main. Se algo falhar, pare e relate. Nunca contorne hooks.
   triggers:
     - { on: change.apply.before, action: criar-branch, mode: auto }
     - { on: change.archive.before, action: verificar-change, mode: auto }
