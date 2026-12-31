@@ -20,6 +20,23 @@ pub fn router() -> OpenApiRouter {
     OpenApiRouter::with_openapi(Api::openapi())
 }
 
+/// Process inputs for the bootstrap: the environment snapshot and the working directory.
+/// Only the shell reads them; the flow receives them as values.
+pub fn process_inputs() -> Result<
+    (
+        std::collections::BTreeMap<String, String>,
+        std::path::PathBuf,
+    ),
+    String,
+> {
+    let vars = std::env::vars_os()
+        .filter_map(|(name, value)| Some((name.into_string().ok()?, value.into_string().ok()?)))
+        .collect();
+    let cwd = std::env::current_dir()
+        .map_err(|error| format!("startup_failed reason=working_directory detail={error}"))?;
+    Ok((vars, cwd))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
