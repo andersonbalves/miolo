@@ -26,6 +26,27 @@ O setup usa os lockfiles e instala os hooks de pre-commit, commit-msg e pre-push
 | `task hooks:run` | Executar o pre-commit sobre os arquivos versionados |
 | `task specs`, `task traceability` | Validar artefatos e conferir IDs |
 
+## Configuração local
+
+O binário `miolo-server` resolve a configuração antes de escutar. Os padrões internos são sobrepostos pelo arquivo indicado em `RAG_CONFIG_FILE`, que por sua vez é sobreposto pelas variáveis `RAG__SECAO__CHAVE`, com seções e chaves separadas por dois sublinhados. Caminhos relativos se resolvem na pasta do arquivo ou, sem arquivo, no diretório de trabalho. O servidor só aceita endereços de loopback.
+
+```toml
+[storage]
+database_path = "data/lancedb"
+documents_path = "data/documents"
+
+[search]
+result_limit = 10
+
+[connections.gemini]
+api_key_file = "secrets/gemini" # ou api_key, nunca os dois
+
+[profiles.padrao]
+connection = "gemini" # use "local" para modelo local, sem credencial
+```
+
+Variáveis equivalentes: `RAG__STORAGE__DATABASE_PATH`, `RAG__SEARCH__RESULT_LIMIT`, `RAG__CONNECTIONS__GEMINI__API_KEY_FILE`, `RAG__PROFILES__PADRAO__CONNECTION`. Uma configuração inválida interrompe o início com uma linha `invalid_config` que indica campo e origem, nunca o valor. O fluxo está em [local_configuration](back/crates/application/src/runtime/flows/local_configuration/README.md).
+
 ## Aceitação local
 
 Rode `task acceptance` para gerar os cenários, preparar o Chromium e iniciar o servidor de testes em `127.0.0.1:41876`. A primeira execução pode precisar de rede para instalar o navegador. Uma porta ocupada interrompe a execução. O servidor atual entrega o painel compilado, sem conectar um acervo.
