@@ -30,16 +30,18 @@ flowchart TD
 
 Destino previsto do fluxo em Rust — `back/crates/application/src/runtime/flows/local_configuration/flow.mmd`.
 
-**Servidor e integrações** · O bootstrap lê `RAG_CONFIG_FILE` e variáveis `RAG__`, resolve caminhos relativos à pasta do arquivo ou, sem arquivo, ao diretório de trabalho. Verifica permissões e só então entrega a configuração ao servidor Rust. Montar o arquivo somente para leitura e separar volumes de dados e secrets.
+**Servidor e integrações** · O bootstrap lê `RAG_CONFIG_FILE` e variáveis `RAG__`, resolve caminhos relativos à pasta do arquivo ou, sem arquivo, ao diretório de trabalho. Verifica permissões e só então entrega a configuração ao servidor Rust. Montagem do arquivo somente para leitura e separação de volume de secrets ficam para uma change posterior: hoje o container usa apenas variáveis `RAG__` e o volume de dados (ver limites no README do fluxo).
 
 **Experiência e contrato** · Expor apenas campos públicos, origem e impacto pelo painel. Erros anteriores ao início usam diagnóstico local por campo. O painel inicial e o teste de idioma já existem, mas não comprovam a distribuição em Windows e Linux.
 
 ### Falhas observáveis
 
-| Código | Resultado | Mensagem no painel, se aplicável |
+| Código | Resultado | Diagnóstico no início (linha de erro, sem valor) |
 |---|---|---|
-| `invalid_config` | Interromper e identificar campo e fonte | `errors.invalid_config` |
-| `storage_unavailable` | Falhar sem criar uma base alternativa | `errors.storage_unavailable` |
+| `invalid_config` | Interromper e identificar campo e fonte | `invalid_config reason=<motivo> field=<campo> source=<fonte>` |
+| `storage_unavailable` | Falhar sem criar uma base alternativa | `storage_unavailable field=<campo>` |
+
+Exibição desses erros no painel fica fora desta change: hoje o diagnóstico sai apenas no início do processo.
 
 ## Risks / Trade-offs
 
