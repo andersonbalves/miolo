@@ -1,32 +1,32 @@
 %% Miolo · Ordem de aplicação das mudanças OpenSpec
 %% Para aplicar uma por vez, siga a numeração de 01 a 18.
 %% As setas indicam pré-requisitos. Dependências transitivas foram omitidas.
-%%{init: {"flowchart": {"wrappingWidth": 390, "nodeSpacing": 40, "rankSpacing": 32}}}%%
+%%{init: {"themeVariables": {"lineColor": "#777b8a"}, "flowchart": {"wrappingWidth": 390, "nodeSpacing": 40, "rankSpacing": 32}}}%%
 flowchart TB
-    C01["01 · Configuração e execução local<br/>m0-configurar-execucao-local"]
-    C02["02 · Publicação e recuperação após falha<br/>m0-validar-publicacao-e-recuperacao"]
+    C01["01 · Configuração e execução local<br/>m0-configurar-execucao-local<br/>Aguarda aprovação"]:::review
+    C02["02 · Publicação e recuperação após falha<br/>m0-validar-publicacao-e-recuperacao<br/>Aguarda dependências"]:::waiting
 
-    C03["03 · Sessão local e idiomas<br/>m1-proteger-acesso-local"]
-    C04["04 · Importação e origem dos trechos<br/>m1-importar-documentos"]
-    C05["05 · Busca pelo painel e MCP<br/>m1-pesquisar-evidencias"]
+    C03["03 · Sessão local e idiomas<br/>m1-proteger-acesso-local<br/>Aguarda dependências"]:::waiting
+    C04["04 · Importação e origem dos trechos<br/>m1-importar-documentos<br/>Aguarda dependências"]:::waiting
+    C05["05 · Busca pelo painel e MCP<br/>m1-pesquisar-evidencias<br/>Aguarda dependências<br/>Primeira versão utilizável"]:::waiting
 
-    C06["06 · Pastas e pacotes ZIP<br/>m2-importar-pacotes"]
-    C07["07 · Categorias, coleções e filtros<br/>m2-organizar-acervo"]
-    C08["08 · Revisões, substituição e exclusão<br/>m2-gerenciar-revisoes"]
+    C06["06 · Pastas e pacotes ZIP<br/>m2-importar-pacotes<br/>Aguarda dependências"]:::waiting
+    C07["07 · Categorias, coleções e filtros<br/>m2-organizar-acervo<br/>Aguarda dependências"]:::waiting
+    C08["08 · Revisões, substituição e exclusão<br/>m2-gerenciar-revisoes<br/>Aguarda dependências"]:::waiting
 
-    C09["09 · Segmentação, OCR e visão<br/>m3-preparar-conteudo"]
-    C10["10 · Sugestões do Advisor<br/>m3-assistir-indexacao"]
-    C11["11 · Reconstrução Blue/Green<br/>m3-reconstruir-indices"]
+    C09["09 · Segmentação, OCR e visão<br/>m3-preparar-conteudo<br/>Aguarda dependências"]:::waiting
+    C10["10 · Sugestões do Advisor<br/>m3-assistir-indexacao<br/>Aguarda dependências"]:::waiting
+    C11["11 · Reconstrução Blue/Green<br/>m3-reconstruir-indices<br/>Aguarda dependências"]:::waiting
 
-    C12["12 · Provedores, perfis e permissões<br/>m4-resolver-modelos-e-permissoes"]
-    C13["13 · Busca federada e ordenação<br/>m4-federar-buscas"]
+    C12["12 · Provedores, perfis e permissões<br/>m4-resolver-modelos-e-permissoes<br/>Aguarda dependências"]:::waiting
+    C13["13 · Busca federada e ordenação<br/>m4-federar-buscas<br/>Aguarda dependências"]:::waiting
 
-    C14["14 · Ask e citações<br/>m5-responder-com-fontes"]
-    C15["15 · Playground e avaliação<br/>m5-comparar-estrategias"]
+    C14["14 · Ask e citações<br/>m5-responder-com-fontes<br/>Aguarda dependências"]:::waiting
+    C15["15 · Playground e avaliação<br/>m5-comparar-estrategias<br/>Aguarda dependências"]:::waiting
 
-    C16["16 · Consumo, custos e disco<br/>m6-acompanhar-consumo"]
-    C17["17 · Backup, restauração e exportação<br/>m6-restaurar-acervo"]
-    C18["18 · Operação offline e medições<br/>m6-validar-operacao-local"]
+    C16["16 · Consumo, custos e disco<br/>m6-acompanhar-consumo<br/>Aguarda dependências"]:::waiting
+    C17["17 · Backup, restauração e exportação<br/>m6-restaurar-acervo<br/>Aguarda dependências"]:::waiting
+    C18["18 · Operação offline e medições<br/>m6-validar-operacao-local<br/>Aguarda dependências<br/>Entrega do MVP"]:::waiting
 
     C01 --> C02
     C01 --> C03
@@ -50,5 +50,15 @@ flowchart TB
     C14 --> C18
     C17 --> C18
 
-    classDef milestone fill:#155e56,stroke:#0c403c,color:#fff,stroke-width:2px
-    class C05,C18 milestone
+    linkStyle default stroke:#777b8a,stroke-width:2px
+    classDef waiting fill:#f8fbfe,stroke:#767c89,color:#343a4b,stroke-width:2px,stroke-dasharray:5 3
+    classDef review fill:#ffe683,stroke:#966d10,color:#443208,stroke-width:2px
+    classDef ready fill:#cde7ff,stroke:#367aa0,color:#16364a,stroke-width:3px
+    classDef active fill:#aad1ff,stroke:#4674aa,color:#102a50,stroke-width:2px
+    classDef blocked fill:#ffc09a,stroke:#a85e45,color:#4a2116,stroke-width:2px
+    classDef verifying fill:#dacdd1,stroke:#8a6785,color:#3d273b,stroke-width:2px
+    classDef done fill:#9bfec4,stroke:#28805c,color:#143e31,stroke-width:2px
+
+    %% Marcos de entrega mantêm a borda espessa em qualquer estado.
+    style C05 stroke-width:4px
+    style C18 stroke-width:4px
