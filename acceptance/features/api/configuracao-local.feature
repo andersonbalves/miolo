@@ -43,3 +43,11 @@ Funcionalidade: Configuração da instalação local
     Quando reinicio o Miolo com os mesmos caminhos
     Então o Miolo inicia no destino configurado
     E o documento de teste continua no diretório do acervo
+
+  @REQ-BASE-01
+  Cenário: Reinício no Docker
+    Dado que o Miolo roda em container com volume de dados
+    E que o volume contém um documento de teste
+    Quando recrio o container com o mesmo volume
+    Então o Miolo inicia no destino configurado do container
+    E o documento de teste continua no volume

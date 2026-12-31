@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { expect } from "@playwright/test";
 import { Given, When, Then } from "../../support/fixtures.ts";
 import { type Installation, sensitiveValue } from "../../support/installation.ts";
+import { databasePath, documentsPath } from "../../support/container.ts";
 
 const documentName = "documento-de-teste.txt";
 
@@ -136,4 +137,30 @@ Then("o Miolo inicia no destino configurado", ({ installation }) => {
 
 Then("o documento de teste continua no diretório do acervo", ({ installation }) => {
   expect(installation.fileExists(join(installation.documentsPath, documentName))).toBe(true);
+});
+
+Given("que o Miolo roda em container com volume de dados", async ({ container }) => {
+  const outcome = await container.start();
+  expect(outcome, container.logs()).toBe("listening");
+});
+
+Given("que o volume contém um documento de teste", ({ container }) => {
+  container.exec(
+    `mkdir -p ${documentsPath} && echo conteudo-sintetico > ${documentsPath}/${documentName}`,
+  );
+});
+
+When("recrio o container com o mesmo volume", async ({ container }) => {
+  const outcome = await container.recreate();
+  expect(outcome, container.logs()).toBe("listening");
+});
+
+Then("o Miolo inicia no destino configurado do container", ({ container }) => {
+  expect(container.logs().split("\n")).toContain(
+    `storage.database_path = ${databasePath} (source: environment)`,
+  );
+});
+
+Then("o documento de teste continua no volume", ({ container }) => {
+  expect(container.fileExists(`${documentsPath}/${documentName}`)).toBe(true);
 });
