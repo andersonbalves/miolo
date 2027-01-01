@@ -30,7 +30,7 @@ flowchart TD
 
 Destino do fluxo em Rust — `back/crates/application/src/indexing/flows/publication/flow.mmd`.
 
-**Servidor e integrações** · Gravar lotes determinísticos no LanceDB, validar cobertura e vetores por revisão, testar atualização do ponteiro e reconciliar trabalhos no reinício. Não remover dados usados por leitores.
+**Servidor e integrações** · Gravar lotes determinísticos no LanceDB, validar cobertura e vetores por revisão, testar atualização do ponteiro e reconciliar a revisão publicada no reinício. A reconciliação de trabalhos órfãos pertence ao registro de trabalhos da M1. Não remover dados usados por leitores.
 
 **Experiência e contrato** · Nenhuma tela nova. A validação de lotes e origem é interna; a superfície de consulta chega com M1.
 
