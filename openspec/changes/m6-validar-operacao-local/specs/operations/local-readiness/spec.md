@@ -68,3 +68,8 @@ O Miolo SHALL disponibilizar procedimentos testados de instalação, recuperaç�
 
 - **WHEN** o operador executa a série de carga
 - **THEN** o relatório indica volume efetivamente ensaiado, p50 e p95 a frio e a quente, ingestão, pico de memória, disco, tokens, custos e limitações
+
+#### Scenario: Painel nativo e no container
+
+- **WHEN** o operador executa o painel no Windows nativo e no container Linux, em pt-BR e en
+- **THEN** ambos se identificam como Miolo e declaram o idioma correspondente

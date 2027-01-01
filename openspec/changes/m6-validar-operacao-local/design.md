@@ -53,4 +53,4 @@ Repetir em Windows e Linux com rede externa bloqueada. Conferir destinos, relat�
 |---|---|---|
 | REQ-OPS-01 | Acervo offline | Geração local, Modelo indisponível |
 | REQ-OPS-04 | Rotação de chave | Diagnóstico de falha, Arquivo malicioso, Instrução embutida |
-| REQ-OPS-05 | Máquina limpa | Avaliação comparável, Carga documentada |
+| REQ-OPS-05 | Máquina limpa | Avaliação comparável, Carga documentada, Painel nativo e no container |

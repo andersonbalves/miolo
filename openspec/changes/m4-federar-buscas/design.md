@@ -52,4 +52,6 @@ Comparar resultados com referência exata em filtros raros, coleções sobrepost
 | Requisito | Primeiro caso que deve falhar | Evidência adicional |
 |---|---|---|
 | REQ-RET-01 | Filtro raro | Mesmo nome de campo, Apenas termos, Escopo vazio |
+| REQ-RET-05 | Busca mista | Reordenação incompatível |
+| REQ-RET-06 | Saída defeituosa | — |
 | REQ-RET-04 | Perfil padrão | Pergunta multilíngue, Diversidade, Contexto expandido, Trecho isolado |

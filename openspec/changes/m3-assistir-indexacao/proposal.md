@@ -29,4 +29,4 @@ Nenhuma.
 
 **Áreas** · IDX, ADVICE. Consulte os critérios no [plano do produto](../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
 
-Analisar estrutura e estatísticas do IR, esquema, campos e vocabulário disponíveis. Usar provedor de geração com saída estruturada e visão se suportada. Validar valores, IDs e política no servidor. O modelo não tem ferramentas de escrita.
+Analisar estrutura e estatísticas do IR, esquema, campos e vocabulário disponíveis. Usar provedor de geração com saída estruturada e visão se suportada. Validar valores, IDs e política no servidor. O modelo não tem ferramentas de escrita. Esta mudança cria o adaptador de geração com saída estruturada usado pelo Advisor; a troca entre modelos e o protocolo compatível ficam para M4.

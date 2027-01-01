@@ -57,6 +57,6 @@ Usar servidores falsos com registro de payloads por capacidade e identidades MCP
 
 | Requisito | Primeiro caso que deve falhar | Evidência adicional |
 |---|---|---|
-| REQ-RET-02 | Busca mista | Reordenação incompatível, Descoberta restrita, Acesso revogado |
-| REQ-RET-03 | Outra finalidade | Falha transitória, Saída defeituosa, Lote parcial de vetores, Troca em tempo de execução, Erro permanente |
-| REQ-MODEL-01 | Novo perfil | Permissão retirada, Teste de capacidade |
+| REQ-RET-02 | Descoberta restrita | Acesso revogado |
+| REQ-RET-03 | Outra finalidade | Falha transitória, Lote parcial de vetores, Troca em tempo de execução, Erro permanente |
+| REQ-MODEL-01 | Novo perfil | Permissão retirada, Teste de capacidade, Perfil efetivo visível |

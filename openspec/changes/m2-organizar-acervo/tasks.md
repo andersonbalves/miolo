@@ -15,6 +15,7 @@ Para cada requisito, testar primeiro as decisões puras. Integrar os efeitos ext
 - [ ] 2.4 REQ-CAT-03 — Implementar identidade dos campos, edição de templates e confirmação versionada de lotes.
 - [ ] 2.5 REQ-FILTER-01 — Escrever o teste e confirmar a falha no cenário “Ano e tags”. Cobrir também “Categoria ancestral”, “Coleção sem restrições” e “Valores vazios”.
 - [ ] 2.6 REQ-FILTER-01 — Implementar predicados compartilhados pela listagem, coleções inteligentes e pesquisa.
+- [ ] 2.7 REQ-CAT-02 — Escrever o teste para o cenário “Edição de metadados de documento existente” e implementar `list_collections` e `describe_collection` sobre o mesmo contrato de domínio.
 
 ## 3. Verificação local
 

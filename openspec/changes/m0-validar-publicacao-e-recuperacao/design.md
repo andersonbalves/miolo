@@ -2,9 +2,9 @@
 
 ## Context
 
-M0 · [m0-configurar-execucao-local](../m0-configurar-execucao-local/proposal.md).
+M0 · [m0-configurar-execucao-local](../archive/2026-12-31-m0-configurar-execucao-local/proposal.md).
 
-Uma queda entre a gravação dos trechos e a ativação de uma revisão pode expor um manual incompleto. A prova técnica precisa preceder a importação real.
+Uma queda entre a gravação dos trechos e a ativação de uma revisão pode expor um manual incompleto. A prova de extração e dos provedores (REQ-BASE-04) é tratada na change [m0-provar-extracao-e-provedores](../m0-provar-extracao-e-provedores/proposal.md), que precede a importação.
 
 ## Goals / Non-Goals
 
@@ -28,11 +28,11 @@ flowchart TD
     D -->|Sucesso| H["P · Identificar versão publicada"]
 ```
 
-Destino previsto do fluxo em Rust — `back/crates/application/src/indexing/flows/publication/flow.mmd`.
+Destino do fluxo em Rust — `back/crates/application/src/indexing/flows/publication/flow.mmd`.
 
-**Servidor e integrações** · Gravar lotes determinísticos no LanceDB, validar cobertura por revisão, testar atualização do ponteiro e reconciliar trabalhos no reinício. Não remover dados usados por leitores. Exercitar os contratos de extração e inferência com amostras controladas.
+**Servidor e integrações** · Gravar lotes determinísticos no LanceDB, validar cobertura e vetores por revisão, testar atualização do ponteiro e reconciliar trabalhos no reinício. Não remover dados usados por leitores.
 
-**Experiência e contrato** · Registrar versão do extrator, modelo, dimensão, memória e latência na prova. As consultas da prova devolvem IDs e localizadores. Nenhuma tela nova é necessária.
+**Experiência e contrato** · Nenhuma tela nova. A validação de lotes e origem é interna; a superfície de consulta chega com M1.
 
 ### Falhas observáveis
 
@@ -47,9 +47,10 @@ Risco crítico de leituras parciais. Medir visibilidade com dados recém-inserid
 
 ## Evidência por requisito
 
-Injetar falhas antes e depois da troca em LanceDB descartável. Comparar busca exata com itens recém-gravados. Usar Gemini simulado e ensaio real separado sob autorização, além de ONNX local.
+Injetar falhas antes e depois da troca em LanceDB descartável, com reinício simulado por reabertura do armazenamento.
 
 | Requisito | Primeiro caso que deve falhar | Evidência adicional |
 |---|---|---|
 | REQ-BASE-03 | Queda durante a preparação | Queda após a troca, Escrita atrasada |
-| REQ-BASE-04 | Dados ainda sem otimização | Vetor incompatível, Origem indisponível |
+
+O REQ-BASE-04 foi movido para [m0-provar-extracao-e-provedores](../m0-provar-extracao-e-provedores/proposal.md). Esta change mantém as validações de vetor e origem como invariantes internas da publicação, cobertas pelos testes `req_base_04_*`.

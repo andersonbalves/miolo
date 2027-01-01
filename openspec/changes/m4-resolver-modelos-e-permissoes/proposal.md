@@ -9,6 +9,7 @@ Uma interface compatível com chat pode não oferecer visão ou embeddings. Uma 
 - Respeitar políticas por cliente, biblioteca e operação (REQ-RET-02).
 - Trocar modelos compatíveis e tratar falhas (REQ-RET-03).
 - Salvar preferências sem alterar conexões (REQ-MODEL-01).
+- Expor o perfil efetivo e a origem de cada valor no painel e no HTTP (REQ-MODEL-01).
 
 Fora do escopo desta mudança ficam cadastro de endpoints e chaves no painel, escrita MCP e troca dinâmica do espaço vetorial de produção.
 

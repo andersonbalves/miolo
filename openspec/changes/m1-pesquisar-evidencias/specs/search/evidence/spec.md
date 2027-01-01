@@ -15,11 +15,6 @@ O Miolo SHALL entregar as mesmas evidências ordenadas para consulta, permissõe
 - **WHEN** o usuário repete a pesquisa do painel por MCP HTTP e STDIO com o mesmo orçamento
 - **THEN** os trechos e a ordem coincidem e a fonte pode ser conferida sem chave de geração
 
-#### Scenario: Referência vencida
-
-- **WHEN** o documento foi removido ou substituído antes da leitura do trecho
-- **THEN** o conteúdo antigo não é devolvido
-
 #### Scenario: Leitura limitada
 
 - **WHEN** o resultado excede o orçamento do cliente

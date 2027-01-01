@@ -8,6 +8,7 @@ Um manual mistura texto, tabelas, exemplos e diagramas. O usuário precisa confe
 
 - Inspecionar estratégias de segmentação (REQ-IDX-01).
 - Pesquisar imagens preservando sua procedência (REQ-IDX-03).
+- Ler seções e recursos por ID com read_section e read_asset (REQ-IDX-03).
 
 Fora do escopo desta mudança ficam o laboratório comparativo e o leitor universal.
 
@@ -25,7 +26,7 @@ Nenhuma.
 
 **M3** · Risco alto de truncamento e de atribuir à fonte texto inventado pelo modelo. Reservar tokens especiais, mostrar cortes e rotular derivados.
 
-**Dependências** · [m2-gerenciar-revisoes](../m2-gerenciar-revisoes/proposal.md).
+**Dependências** · [m2-gerenciar-revisoes](../m2-gerenciar-revisoes/proposal.md) e [m1-importar-documentos](../m1-importar-documentos/proposal.md), que define a política de envio usada por OCR e visão.
 
 **Áreas** · IDX. Consulte os critérios no [plano do produto](../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
 

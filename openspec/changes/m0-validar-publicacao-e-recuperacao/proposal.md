@@ -2,14 +2,14 @@
 
 ## Why
 
-Uma queda entre a gravação dos trechos e a ativação de uma revisão pode expor um manual incompleto. A prova técnica precisa preceder a importação real.
+Uma queda entre a gravação dos trechos e a ativação de uma revisão pode expor um manual incompleto. A prova de extração e dos provedores precede a importação real e é tratada na change seguinte.
 
 ## What Changes
 
-- Publicar uma revisão inteira (REQ-BASE-03).
-- Validar evidências antes da ativação (REQ-BASE-04).
+- Publicar uma revisão inteira e reconciliar trabalhos após reinício (REQ-BASE-03).
+- Validar lotes de vetores e origem antes da ativação, por decisão pura e no armazenamento real.
 
-Fora do escopo desta mudança ficam a troca de gerações inteiras e o ajuste fino de desempenho.
+Fora do escopo desta mudança ficam a prova de extração e dos provedores (REQ-BASE-04, na change m0-provar-extracao-e-provedores), a troca de gerações inteiras e o ajuste fino de desempenho.
 
 ## Capabilities
 
@@ -25,8 +25,8 @@ Nenhuma.
 
 **M0** · Risco crítico de leituras parciais. Medir visibilidade com dados recém-inseridos e bloquear a progressão se a primitiva de publicação não puder ser demonstrada.
 
-**Dependências** · [m0-configurar-execucao-local](../m0-configurar-execucao-local/proposal.md).
+**Dependências** · [m0-configurar-execucao-local](../archive/2026-12-31-m0-configurar-execucao-local/proposal.md).
 
 **Áreas** · BASE. Consulte os critérios no [plano do produto](../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
 
-Gravar lotes determinísticos no LanceDB, validar cobertura por revisão, testar atualização do ponteiro e reconciliar trabalhos no reinício. Não remover dados usados por leitores. Exercitar os contratos de extração e inferência com amostras controladas.
+Gravar lotes determinísticos no LanceDB, validar cobertura e vetores por revisão, testar atualização do ponteiro e reconciliar trabalhos no reinício. Não remover dados usados por leitores.

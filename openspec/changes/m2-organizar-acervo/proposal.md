@@ -9,6 +9,7 @@ A organização precisa acompanhar a leitura sem pagar novamente por embeddings.
 - Organizar sem duplicar o acervo (REQ-CAT-02).
 - Aplicar templates e alterações em lote (REQ-CAT-03).
 - Combinar filtros tipados (REQ-FILTER-01).
+- Expor coleções e campos pelo MCP com list_collections e describe_collection (REQ-CAT-02).
 
 Fora do escopo desta mudança ficam a cópia automática de documentos entre bibliotecas e a busca federada.
 

@@ -1,10 +1,11 @@
 %% Miolo · Ordem de aplicação das mudanças OpenSpec
-%% Para aplicar uma por vez, siga a numeração de 01 a 18.
+%% Para aplicar uma por vez, siga a numeração de 01 a 18, com a 02b entre a 02 e a 03.
 %% As setas indicam pré-requisitos. Dependências transitivas foram omitidas.
 %%{init: {"themeVariables": {"lineColor": "#777b8a"}, "flowchart": {"wrappingWidth": 390, "nodeSpacing": 40, "rankSpacing": 32}}}%%
 flowchart TB
     C01["01 · Configuração e execução local<br/>m0-configurar-execucao-local<br/>Concluída"]:::done
-    C02["02 · Publicação e recuperação após falha<br/>m0-validar-publicacao-e-recuperacao<br/>Aguarda aprovação"]:::review
+    C02["02 · Publicação e recuperação após falha<br/>m0-validar-publicacao-e-recuperacao<br/>Em andamento"]:::active
+    C02B["02b · Prova de extração e provedores<br/>m0-provar-extracao-e-provedores<br/>Aguarda dependências"]:::waiting
 
     C03["03 · Sessão local e idiomas<br/>m1-proteger-acesso-local<br/>Aguarda aprovação"]:::review
     C04["04 · Importação e origem dos trechos<br/>m1-importar-documentos<br/>Aguarda dependências"]:::waiting
@@ -30,10 +31,13 @@ flowchart TB
 
     C01 --> C02
     C01 --> C03
+    C02 --> C02B
+    C02B --> C04
     C02 --> C04
     C03 --> C04
     C04 --> C05
     C04 --> C06
+    C05 --> C06
     C05 --> C07
     C06 --> C08
     C07 --> C08

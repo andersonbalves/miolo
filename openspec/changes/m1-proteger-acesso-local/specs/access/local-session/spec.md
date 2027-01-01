@@ -38,8 +38,3 @@ O Miolo SHALL permitir operar o painel em pt-BR e en preservando dados, trabalho
 
 - **WHEN** o usuário troca de idioma com campos preenchidos e um erro visível
 - **THEN** o rascunho e foco permanecem utilizáveis e a validação é traduzida
-
-#### Scenario: Importação em andamento
-
-- **WHEN** o idioma é alterado enquanto um documento é processado
-- **THEN** o progresso muda de idioma sem reiniciar o trabalho nem alterar o conteúdo

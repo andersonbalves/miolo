@@ -49,6 +49,11 @@ O Miolo SHALL dar prioridade à exclusão sobre trabalhos pendentes, proteger a 
 - **WHEN** o limite de retenção é alcançado
 - **THEN** a revisão ativa permanece disponível
 
+#### Scenario: Referência vencida
+
+- **WHEN** o documento foi removido ou substituído antes da leitura do trecho
+- **THEN** o conteúdo antigo não é devolvido
+
 ### Requirement: REQ-CAT-06 Preservar classificação e identidade na substituição
 
 O Miolo SHALL manter o identificador e os metadados do documento ao publicar uma substituição, atualizando as evidências nos canais autorizados.
@@ -62,3 +67,13 @@ O Miolo SHALL manter o identificador e os metadados do documento ao publicar uma
 
 - **WHEN** o manual de 2026 recebe um novo procedimento
 - **THEN** a mesma pesquisa encontra o novo trecho, preserva categoria e ano e deixa de servir a referência anterior
+
+### Requirement: REQ-CAT-07 Reindexar um documento sob a configuração vigente
+
+O Miolo SHALL reaplicar a configuração vigente ao conteúdo armazenado de um documento somente após confirmação de escopo e custo.
+
+#### Scenario: Reindexação paga
+
+- **WHEN** o usuário solicita a reindexação de um documento
+- **THEN** a interface informa escopo e custo estimado e só inicia o trabalho após confirmação explícita
+- **AND** a revisão ativa permanece consultável até a publicação da nova

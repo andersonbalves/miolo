@@ -54,3 +54,4 @@ Usar arquivos sintéticos em português e inglês, contador de chamadas por lote
 | REQ-USE-02 | Primeiro documento | Documento sem texto, Repetição, Homônimo |
 | REQ-USE-05 | Recusa inicial | Perfil alterado, Execução autorizada |
 | REQ-ING-01 | Trecho entre blocos | Sem página confiável |
+| REQ-USE-06 | Importação em andamento | Troca de idioma sem reiniciar |

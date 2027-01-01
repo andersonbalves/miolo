@@ -8,6 +8,7 @@ Pesquisar várias bibliotecas pode misturar modelos incompatíveis ou excluir um
 
 - Aplicar elegibilidade antes do limite de candidatos (REQ-RET-01).
 - Configurar recuperação, diversidade e expansão (REQ-RET-04).
+- Fundir bibliotecas com políticas distintas e tratar reordenação inválida (REQ-RET-05, REQ-RET-06).
 
 Fora do escopo desta mudança ficam Query Decomposition, HyDE e fusão por soma de scores normalizados.
 

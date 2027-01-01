@@ -23,12 +23,12 @@ O Miolo SHALL permitir criar uma biblioteca, importar PDF, DOCX, Markdown e TXT 
 #### Scenario: Repetição
 
 - **WHEN** o mesmo conteúdo ativo volta com outro nome na mesma biblioteca
-- **THEN** o painel oferece abrir ou editar o existente sem duplicar trechos ou repetir embeddings válidos
+- **THEN** o painel oferece abrir o existente sem duplicar trechos ou repetir embeddings válidos
 
 #### Scenario: Homônimo
 
 - **WHEN** o nome coincide mas o conteúdo mudou
-- **THEN** o sistema não substitui o documento sem escolha explícita do usuário
+- **THEN** o sistema cria um documento novo e não substitui o existente
 
 ### Requirement: REQ-USE-05 Autorizar inferência externa antes do envio
 
@@ -62,3 +62,12 @@ O Miolo SHALL manter a estrutura disponível e a correspondência dos trechos co
 
 - **WHEN** um DOCX não fornece paginação estável
 - **THEN** a referência usa seção ou parágrafo disponível sem inventar número de página
+
+### Requirement: REQ-USE-06 Acompanhar o progresso ao trocar de idioma
+
+O Miolo SHALL manter o progresso de um trabalho de importação independente do idioma da interface.
+
+#### Scenario: Importação em andamento
+
+- **WHEN** o idioma é alterado enquanto um documento é processado
+- **THEN** o progresso muda de idioma sem reiniciar o trabalho nem alterar o conteúdo

@@ -9,6 +9,7 @@ O primeiro uso deve levar de uma biblioteca vazia a um trecho pesquisável, expl
 - Importar e inspecionar documentos (REQ-USE-02).
 - Autorizar inferência externa antes do envio (REQ-USE-05).
 - Conservar a origem de cada trecho (REQ-ING-01).
+- Acompanhar o progresso ao trocar de idioma sem reiniciar o trabalho (REQ-USE-06).
 
 Fora do escopo desta mudança ficam a seleção recursiva de pastas, o Advisor e perfis experimentais.
 
@@ -26,7 +27,7 @@ Nenhuma.
 
 **M1** · Risco crítico de saída indevida e duplicação de custo. Vincular a autorização ao destino e ao conteúdo e conferir novamente antes de enviar.
 
-**Dependências** · [m0-validar-publicacao-e-recuperacao](../m0-validar-publicacao-e-recuperacao/proposal.md) e [m1-proteger-acesso-local](../m1-proteger-acesso-local/proposal.md).
+**Dependências** · [m0-validar-publicacao-e-recuperacao](../m0-validar-publicacao-e-recuperacao/proposal.md), [m0-provar-extracao-e-provedores](../m0-provar-extracao-e-provedores/proposal.md) e [m1-proteger-acesso-local](../m1-proteger-acesso-local/proposal.md).
 
 **Áreas** · USE, ING. Consulte os critérios no [plano do produto](../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
 

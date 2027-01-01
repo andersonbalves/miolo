@@ -13,7 +13,7 @@ Para cada requisito, testar primeiro as decisões puras. Integrar os efeitos ext
 - [ ] 2.2 REQ-OPS-01 — Automatizar a execução isolada dos fluxos existentes com modelos locais e comparar fontes pelo painel e MCP.
 - [ ] 2.3 REQ-OPS-04 — Escrever o teste e confirmar a falha no cenário “Rotação de chave”. Cobrir também “Diagnóstico de falha”, “Arquivo malicioso” e “Instrução embutida”.
 - [ ] 2.4 REQ-OPS-04 — Verificar rotação e sanitização nas bordas e exercitar os limites de extração e inferência.
-- [ ] 2.5 REQ-OPS-05 — Escrever o teste e confirmar a falha no cenário “Máquina limpa”. Cobrir também “Avaliação comparável” e “Carga documentada”.
+- [ ] 2.5 REQ-OPS-05 — Escrever o teste e confirmar a falha no cenário “Máquina limpa”. Cobrir também “Avaliação comparável”, “Carga documentada” e “Painel nativo e no container”.
 - [ ] 2.6 REQ-OPS-05 — Publicar guias no repositório e registrar resultados de recuperação, desempenho e custos por ambiente.
 
 ## 3. Verificação local

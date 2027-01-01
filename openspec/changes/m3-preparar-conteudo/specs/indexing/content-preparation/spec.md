@@ -53,3 +53,8 @@ O Miolo SHALL preservar recursos originais e permitir indexar contexto textual, 
 
 - **WHEN** a política não permite visão externa
 - **THEN** a imagem permanece preservada sem envio e as referências textuais locais continuam utilizáveis
+
+#### Scenario: Leitura do recurso pelo MCP
+
+- **WHEN** um cliente pede o recurso de uma captura citada por uma evidência
+- **THEN** o conteúdo devolvido pertence à revisão correta e não expõe caminho absoluto

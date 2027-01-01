@@ -2,7 +2,7 @@
 
 ## Context
 
-M2 · [m1-importar-documentos](../m1-importar-documentos/proposal.md).
+M2 · [m1-importar-documentos](../m1-importar-documentos/proposal.md) e [m1-pesquisar-evidencias](../m1-pesquisar-evidencias/proposal.md).
 
 Documentações divididas em vários arquivos precisam manter links e figuras. Para livros avulsos na mesma pasta, o usuário espera documentos independentes.
 

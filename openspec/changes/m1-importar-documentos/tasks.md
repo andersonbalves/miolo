@@ -2,7 +2,7 @@
 
 ## 1. Exemplos de aceitação
 
-- [ ] 1.1 Para REQ-USE-02, REQ-USE-05, REQ-ING-01, traduzir os cenários observáveis do delta em Gherkin em português com as tags correspondentes. Reutilizar exemplos existentes, observar a falha antes de implementar os steps e registrar invariantes internas em testes de integração.
+- [ ] 1.1 Para REQ-USE-02, REQ-USE-05, REQ-USE-06, REQ-ING-01, traduzir os cenários observáveis do delta em Gherkin em português com as tags correspondentes. Reutilizar exemplos existentes, observar a falha antes de implementar os steps e registrar invariantes internas em testes de integração.
 - [ ] 1.2 Preparar a evidência isolada. Usar arquivos sintéticos em português e inglês, contador de chamadas por lote e modelo simulado. Conferir no painel os quatro formatos e a correspondência entre trechos e fonte.
 
 ## 2. Decisões, efeitos e integração
@@ -15,6 +15,8 @@ Para cada requisito, testar primeiro as decisões puras. Integrar os efeitos ext
 - [ ] 2.4 REQ-USE-05 — Vincular autorização e perfil, aplicar a política antes de cada lote e impedir substituição silenciosa do provedor.
 - [ ] 2.5 REQ-ING-01 — Escrever o teste e confirmar a falha no cenário “Trecho entre blocos”. Cobrir também “Sem página confiável”.
 - [ ] 2.6 REQ-ING-01 — Persistir a representação intermediária e validar a recomposição dos trechos, inclusive sobreposições.
+- [ ] 2.7 REQ-USE-06 — Escrever o teste e confirmar a falha no cenário “Importação em andamento”, com troca de idioma durante o processamento.
+- [ ] 2.8 REQ-USE-06 — Manter o progresso do trabalho independente do idioma da interface.
 
 ## 3. Verificação local
 
