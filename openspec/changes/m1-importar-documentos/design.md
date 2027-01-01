@@ -2,7 +2,7 @@
 
 ## Context
 
-M1 · [m0-validar-publicacao-e-recuperacao](../m0-validar-publicacao-e-recuperacao/proposal.md) e [m1-proteger-acesso-local](../m1-proteger-acesso-local/proposal.md).
+M1 · [m0-validar-publicacao-e-recuperacao](../archive/2026-12-31-m0-validar-publicacao-e-recuperacao/proposal.md) e [m1-proteger-acesso-local](../m1-proteger-acesso-local/proposal.md).
 
 O primeiro uso deve levar de uma biblioteca vazia a um trecho pesquisável, explicando o que sairá da máquina antes da primeira chamada paga.
 

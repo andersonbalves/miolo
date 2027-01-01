@@ -26,7 +26,7 @@ Nenhuma.
 
 **M0** · Risco crítico de decidir a arquitetura de busca sem evidência. Bloquear a progressão para a importação se algum formato ou contrato não puder ser demonstrado.
 
-**Dependências** · [m0-validar-publicacao-e-recuperacao](../m0-validar-publicacao-e-recuperacao/proposal.md).
+**Dependências** · [m0-validar-publicacao-e-recuperacao](../archive/2026-12-31-m0-validar-publicacao-e-recuperacao/proposal.md).
 
 **Áreas** · RET, BASE. Consulte os critérios no [plano do produto](../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
 
