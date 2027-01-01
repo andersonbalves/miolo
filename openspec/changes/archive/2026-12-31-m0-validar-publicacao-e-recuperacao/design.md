@@ -2,9 +2,9 @@
 
 ## Context
 
-M0 · [m0-configurar-execucao-local](../archive/2026-12-31-m0-configurar-execucao-local/proposal.md).
+M0 · [m0-configurar-execucao-local](../2026-12-31-m0-configurar-execucao-local/proposal.md).
 
-Uma queda entre a gravação dos trechos e a ativação de uma revisão pode expor um manual incompleto. A prova de extração e dos provedores (REQ-BASE-04) é tratada na change [m0-provar-extracao-e-provedores](../m0-provar-extracao-e-provedores/proposal.md), que precede a importação.
+Uma queda entre a gravação dos trechos e a ativação de uma revisão pode expor um manual incompleto. A prova de extração e dos provedores (REQ-BASE-04) é tratada na change [m0-provar-extracao-e-provedores](../../m0-provar-extracao-e-provedores/proposal.md), que precede a importação.
 
 ## Goals / Non-Goals
 
@@ -53,4 +53,4 @@ Injetar falhas antes e depois da troca em LanceDB descartável, com reinício si
 |---|---|---|
 | REQ-BASE-03 | Queda durante a preparação | Queda após a troca, Escrita atrasada |
 
-O REQ-BASE-04 foi movido para [m0-provar-extracao-e-provedores](../m0-provar-extracao-e-provedores/proposal.md). Esta change mantém as validações de vetor e origem como invariantes internas da publicação, cobertas pelos testes `req_base_04_*`.
+O REQ-BASE-04 foi movido para [m0-provar-extracao-e-provedores](../../m0-provar-extracao-e-provedores/proposal.md). Esta change mantém as validações de vetor e origem como invariantes internas da publicação, cobertas pelos testes `req_base_04_*`.

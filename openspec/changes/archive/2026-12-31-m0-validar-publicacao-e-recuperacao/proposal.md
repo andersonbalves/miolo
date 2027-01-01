@@ -25,8 +25,8 @@ Nenhuma.
 
 **M0** · Risco crítico de leituras parciais. Medir visibilidade com dados recém-inseridos e bloquear a progressão se a primitiva de publicação não puder ser demonstrada.
 
-**Dependências** · [m0-configurar-execucao-local](../archive/2026-12-31-m0-configurar-execucao-local/proposal.md).
+**Dependências** · [m0-configurar-execucao-local](../2026-12-31-m0-configurar-execucao-local/proposal.md).
 
-**Áreas** · BASE. Consulte os critérios no [plano do produto](../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
+**Áreas** · BASE. Consulte os critérios no [plano do produto](../../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
 
 Gravar lotes determinísticos no LanceDB, validar cobertura e vetores por revisão, testar atualização do ponteiro e reconciliar a revisão publicada no reinício. Não remover dados usados por leitores.

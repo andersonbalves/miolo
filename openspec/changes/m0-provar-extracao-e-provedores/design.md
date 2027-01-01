@@ -2,7 +2,7 @@
 
 ## Context
 
-M0 · [m0-validar-publicacao-e-recuperacao](../m0-validar-publicacao-e-recuperacao/proposal.md). Esta prova precede a importação real de M1.
+M0 · [m0-validar-publicacao-e-recuperacao](../archive/2026-12-31-m0-validar-publicacao-e-recuperacao/proposal.md). Esta prova precede a importação real de M1.
 
 ## Goals / Non-Goals
 

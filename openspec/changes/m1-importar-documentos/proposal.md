@@ -27,7 +27,7 @@ Nenhuma.
 
 **M1** · Risco crítico de saída indevida e duplicação de custo. Vincular a autorização ao destino e ao conteúdo e conferir novamente antes de enviar.
 
-**Dependências** · [m0-validar-publicacao-e-recuperacao](../m0-validar-publicacao-e-recuperacao/proposal.md), [m0-provar-extracao-e-provedores](../m0-provar-extracao-e-provedores/proposal.md) e [m1-proteger-acesso-local](../m1-proteger-acesso-local/proposal.md).
+**Dependências** · [m0-validar-publicacao-e-recuperacao](../archive/2026-12-31-m0-validar-publicacao-e-recuperacao/proposal.md), [m0-provar-extracao-e-provedores](../m0-provar-extracao-e-provedores/proposal.md) e [m1-proteger-acesso-local](../m1-proteger-acesso-local/proposal.md).
 
 **Áreas** · USE, ING. Consulte os critérios no [plano do produto](../../../docs/miolo-specification.md#12-critérios-de-aceite-por-marco).
 
